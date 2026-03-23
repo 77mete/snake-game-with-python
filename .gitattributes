@@ -1,3 +1,6 @@
+# Gereksiz dosyaları dil hesaplamasından çıkar
+build/** linguist-vendored
+dist/** linguist-vendored
+*.spec linguist-vendored
+*.toc linguist-vendored
 *.html linguist-detectable=false
-*.js linguist-detectable=false
-*.css linguist-detectable=false
