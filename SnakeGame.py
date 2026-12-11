@@ -1,9 +1,6 @@
 import pygame
 import time
 import random
-import requests
-from io import BytesIO
-from PIL import Image
 
 
 pygame.init()
@@ -32,11 +29,11 @@ snake_speed = 10
 font_style = pygame.font.SysFont(None, 50)
 score_font = pygame.font.SysFont(None, 35)
 
-apple_url = "https://www.google.com/url?sa=i&url=https%3A%2F%2Fpixabay.com%2Fillustrations%2Fapple-fruit-food-fresh-healthy-2745220%2F&psig=AOvVaw2AbBqRDgFdoMbNP2LWDzyn&ust=1719391105534000&source=images&cd=vfe&opi=89978449&ved=0CBEQjRxqFwoTCLj1vZSt9oYDFQAAAAAdAAAAABAZ"  # Replace with your image URL
-response = requests.get(apple_url)
-apple_image = Image.open(BytesIO(response.content))
-apple_image = apple_image.resize((snake_block, snake_block))
-apple_image = pygame.image.fromstring(apple_image.tobytes(), apple_image.size, apple_image.mode)
+def draw_apple(x, y):
+    r = snake_block // 2
+    pygame.draw.circle(dis, red, (int(x) + r, int(y) + r), r - 1)
+    pygame.draw.rect(dis, (120, 70, 20), [int(x) + r - 1, int(y) - 2, 3, 5])
+    pygame.draw.ellipse(dis, green, [int(x) + r + 1, int(y) - 1, 7, 4])
 
 def our_snake(snake_block, snake_list):
     for idx, x in enumerate(snake_list):
@@ -159,7 +156,7 @@ def gameLoop():
         x1 += x1_change
         y1 += y1_change
         dis.fill(blue)
-        dis.blit(apple_image, (foodx, foody))
+        draw_apple(foodx, foody)
         snake_Head = []
         snake_Head.append(x1)
         snake_Head.append(y1)
